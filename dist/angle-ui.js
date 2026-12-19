@@ -1,3 +1,4 @@
+import {mountLoci} from './locus-ui.js?v=1';
 import {mountStatistics} from './statistics/ui.js?v=15';
 import {mountTransformations} from './transform-ui.js?v=30';
 import {mountWorksheet} from './worksheet-ui.js?v=21';
@@ -10,7 +11,7 @@ import {AngleModel,pointerWorld,TIERS,quizQuestion,displayValues} from './angle-
 import {calculatorPanel} from './calculator-panel.js?v=13';
 export function mountAngleExplorer({trigger,language=()=> 'en'}){
  const dialog=document.createElement('dialog');dialog.id='angleExplorer';dialog.className='angle-explorer';document.body.append(dialog);
- let disposeStatistics=null;let disposeTransform=null;let disposeWorksheet=null;let disposeProof=null,disposeGesture=null;const angleLabels=new LabelLayout();const models={straight:new AngleModel('straight'),circle:new AngleModel('circle')};let mode='straight',screen='library',shown=false,q=null,attempts=0,complete=false,tier=1,active=null,view={x:0,y:0,zoom:1},camera={x:0,y:0,zoom:1};
+ let disposeScreen=null,disposeGesture=null;const angleLabels=new LabelLayout();const models={straight:new AngleModel('straight'),circle:new AngleModel('circle')};let mode='straight',screen='library',shown=false,q=null,attempts=0,complete=false,tier=1,active=null,view={x:0,y:0,zoom:1},camera={x:0,y:0,zoom:1};
  const tr=(a,b)=>language()==='bm'?b:a,model=()=>models[mode],get=id=>dialog.querySelector('#'+id);
  const button=(id,a,b)=>`<button id="${id}">${tr(a,b)}</button>`;
  const point=(angle,r)=>({x:Math.cos(angle*Math.PI/180)*r,y:-Math.sin(angle*Math.PI/180)*r});
@@ -34,11 +35,21 @@ export function mountAngleExplorer({trigger,language=()=> 'en'}){
  function newQuestion(){q=quizQuestion(mode,tier);attempts=0;complete=false;shown=false;screen='quiz';camera={x:0,y:0,zoom:1};render()}
  function submit(e){e.preventDefault();if(complete)return;const raw=get('answer').value.trim();if(!raw)return;attempts++;if(Math.abs(Number(raw)-q.answer)<.001){complete=true;get('feedback').textContent=tr('Correct','Betul');get('nextQuestion').hidden=false;get('showWorking').hidden=false;get('submitAnswer').disabled=true;}else{get('feedback').textContent=mode==='straight'?tr('Think about the total angle on a straight line.','Fikirkan jumlah sudut pada garis lurus.'):tr('Think about the total angle around a point.','Fikirkan jumlah sudut di sekeliling titik.');if(attempts>=2)get('showWorking').hidden=false;}}
  function calculator(){calculatorPanel(language).toggle(get('calcToggle'),dialog);}
- function render(){disposeStatistics?.();disposeStatistics=null;disposeTransform?.();disposeTransform=null;disposeWorksheet?.();disposeWorksheet=null;disposeGesture?.();disposeGesture=null;disposeProof?.();disposeProof=null;calculatorPanel(language).detach();active=null;dialog.innerHTML='<button class="close explorer-close" id="closeExplorer" aria-label="Close">×</button>';get('closeExplorer').onclick=()=>dialog.close();
- if(screen==='statistics'){disposeStatistics=mountStatistics(dialog,{language,back:()=>{screen='library';render()}});return;}
- if(screen==='transform'){disposeTransform=mountTransformations(dialog,{language,back:()=>{screen='library';render()}});return;}
- if(screen==='worksheet'){disposeWorksheet=mountWorksheet(dialog,{mode,language:language(),back:()=>{screen='explore';render()}});return;}
- if(screen==='proof'){disposeProof=mountVisualProof(dialog,{language,back:()=>{screen='library';render()}});return;}
+ function disposeCurrent(){
+  disposeScreen?.();disposeScreen=null;
+  disposeGesture?.();disposeGesture=null;
+  calculatorPanel(language).detach();active=null;
+ }
+ function backToLibrary(){screen='library';render()}
+ function render(){
+ disposeCurrent();
+ dialog.innerHTML=`<button class="close explorer-close" id="closeExplorer" aria-label="${tr('Close','Tutup')}">×</button>`;
+ get('closeExplorer').onclick=()=>dialog.close();
+ if(screen==='loci'){disposeScreen=mountLoci(dialog,{language,back:backToLibrary});return;}
+ if(screen==='statistics'){disposeScreen=mountStatistics(dialog,{language,back:backToLibrary});return;}
+ if(screen==='transform'){disposeScreen=mountTransformations(dialog,{language,back:backToLibrary});return;}
+ if(screen==='worksheet'){disposeScreen=mountWorksheet(dialog,{mode,language:language(),back:()=>{screen='explore';render()}});return;}
+ if(screen==='proof'){disposeScreen=mountVisualProof(dialog,{language,back:backToLibrary});return;}
  if(screen==='library'){
   dialog.insertAdjacentHTML('beforeend',`<div class="explorer-library">
    <span class="explorer-kicker">${tr('Exploration library','Perpustakaan penerokaan')}</span>
@@ -55,6 +66,9 @@ export function mountAngleExplorer({trigger,language=()=> 'en'}){
    <details open><summary>${tr('Transformations','Transformasi')}</summary>
     <div class="library-items">${button('transformStudio','Translation, reflection and rotation','Translasi, pantulan dan putaran')}</div>
    </details>
+   <details open><summary>${tr('Loci in two dimensions','Lokus dalam dua dimensi')}</summary>
+    <div class="library-items">${button('locusStudio','Fixed and equal distances','Jarak tetap dan jarak yang sama')}</div>
+   </details>
    <details open><summary>${tr('Statistics','Statistik')}</summary>
     <div class="library-items">
      ${button('statisticsStudio','Ungrouped data','Data tak terkumpul')}
@@ -62,6 +76,7 @@ export function mountAngleExplorer({trigger,language=()=> 'en'}){
     </div>
    </details>
   </div>`);
+  get('locusStudio').onclick=()=>{screen='loci';render()};
   get('statisticsStudio').onclick=()=>{screen='statistics';render()};
   get('transformStudio').onclick=()=>{screen='transform';render()};
   get('visualProof').onclick=()=>{screen='proof';render()};
@@ -73,5 +88,5 @@ export function mountAngleExplorer({trigger,language=()=> 'en'}){
  const quiz=screen==='quiz';dialog.insertAdjacentHTML('beforeend',`<div class="explorer-grid"><section><canvas id="angleCanvas" class="angle-stage" aria-label="Interactive angle diagram"></canvas><p class="angle-instruction">${quiz?tr('Find','Cari')+' '+q.symbol:tr('Drag a blue handle. Drag empty space to pan; scroll to zoom.','Seret pemegang biru. Seret ruang kosong untuk alih; skrol untuk zum.')}</p>${quiz?'':button('resetView','Reset view','Tetapkan semula paparan')}</section><section class="explorer-side">${quiz?`<p>${tr('Tier','Tahap')} ${tier} — ${tr(TIERS[tier-1][0],TIERS[tier-1][1])}</p>${button('changeTier','Change Tier','Tukar Tahap')}<form id="answerForm" class="quiz-card"><label>${q.symbol} = <input id="answer" aria-label="${tr('Answer','Jawapan')}" type="number" min="0" max="360" step="any" data-math-mode="angle" required>${q.algebra?'':'°'}</label><button id="submitAnswer" class="primary">${tr('Submit','Hantar')}</button><p id="feedback" aria-live="polite"></p></form><button id="showWorking" hidden>${tr('Show Working','Tunjuk Cara Kerja')}</button><pre id="working" hidden></pre><button id="nextQuestion" hidden>${tr('Next Question','Soalan Seterusnya')}</button>${button('calcToggle','Calculator','Kalkulator')}`:`<div class="total-card" ${shown?'':'hidden'}><span>${tr('Angle relationship','Hubungan sudut')}</span><strong id="relationship"></strong></div><div class="explorer-actions">${button('addRay','+ Add Ray','+ Tambah Sinar')}${button('removeRay','− Remove Ray','− Buang Sinar')}${button('toggleRelationship',shown?'Hide Relationship':'Show Relationship',shown?'Sembunyikan Hubungan':'Tunjuk Hubungan')}${button('test','Test Yourself','Uji Diri')}${button('worksheet','Generate Exercise PDF','Jana PDF Latihan')}</div>`}</section></div>`);
  if(quiz){get('answerForm').onsubmit=submit;get('changeTier').onclick=()=>{screen='tiers';render()};get('nextQuestion').onclick=newQuestion;get('showWorking').onclick=()=>{get('working').hidden=false;get('working').textContent=q.steps.join('\n');complete=true;get('nextQuestion').hidden=false;get('submitAnswer').disabled=true;};get('calcToggle').onclick=calculator;get('calcToggle').dataset.calculatorToggle='';}else{get('addRay').disabled=model().rays.length>=8;get('removeRay').disabled=mode==='straight'?model().rays.length===2:model().rays.length===1;get('addRay').onclick=()=>{model().add();render()};get('removeRay').onclick=()=>{model().remove();render()};get('toggleRelationship').onclick=()=>{shown=!shown;render()};get('test').onclick=()=>{shown=false;screen='tiers';render()};get('worksheet').onclick=()=>{screen='worksheet';render()};get('resetView').onclick=resetCamera;}
  draw();bind();}
- new ResizeObserver(()=>draw()).observe(dialog);dialog.onclose=()=>{disposeStatistics?.();disposeStatistics=null;disposeTransform?.();disposeTransform=null;disposeWorksheet?.();disposeWorksheet=null;disposeGesture?.();disposeGesture=null;disposeProof?.();disposeProof=null;calculatorPanel(language).detach();active=null};trigger.onclick=()=>{screen='library';dialog.showModal();render()};return{open:()=>trigger.click()};
+ new ResizeObserver(()=>draw()).observe(dialog);dialog.onclose=()=>{if(!dialog.open)disposeCurrent()};trigger.onclick=()=>{screen='library';dialog.showModal();render()};return{open:()=>trigger.click()};
 }
