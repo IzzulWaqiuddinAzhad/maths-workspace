@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ROTATION_QUESTIONS, RotationLesson, createModuleLesson, findModuleQuestion } from '../dist/module-lesson.js';
+import { ROTATION_QUESTIONS, RotationLesson, createModuleLesson, findModuleQuestion } from '../archive/module-lesson.js';
 import { rotatePoint, RotationSnap, graphToScreen } from '../dist/transform-model.js';
-import { clockHandAt, paintRotationLesson } from '../dist/module-rotation-render.js';
+import { clockHandAt, paintRotationLesson } from '../archive/module-rotation-render.js';
 const length = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const near = (a,b) => assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 

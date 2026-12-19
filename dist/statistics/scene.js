@@ -1,5 +1,5 @@
-import {num,mixed,decimal,frequencyMap,modes,quantity} from './math.js?v=14';
-import {meanState,meanValues,ownerTotal} from './model.js?v=14';
+import {num,mixed,decimal,frequencyMap,modes,quantity} from './math.js?v=15';
+import {meanState,meanValues,ownerTotal} from './model.js?v=15';
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function fractionText(value,x,y,size=24){const m=mixed(value);if(m.n==='0')return `<text x="${x}" y="${y}" style="font-size:${size}px" text-anchor="middle">${m.sign}${m.whole}</text>`;
  const whole=m.whole==='0'?'':m.sign+m.whole,offset=whole?size*.55:0,fx=x+offset;return `<g style="font-size:${size}px" text-anchor="middle">${whole?`<text x="${x-size*.35}" y="${y}">${whole}</text>`:''}<text x="${fx}" y="${y-size*.4}" style="font-size:${size*.65}px">${m.n}</text><path d="M${fx-size*.4} ${y-size*.22}h${size*.8}" stroke="currentColor"/><text x="${fx}" y="${y+size*.38}" style="font-size:${size*.65}px">${m.d}</text></g>`;

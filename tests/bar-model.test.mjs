@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {rat,add,mul,eq,num,money,parseExpression,linear,solve,relationRows,equivalentRelations,verifyAnswer} from '../dist/bar-model/domain.js';
-import {generateProblem,equationProblem,FAMILIES} from '../dist/bar-model/generator.js';
-import {contextQuality} from '../dist/bar-model/context.js';
-import {planScene,planTimeline,timelineAt} from '../dist/bar-model/scene.js';
-import {exploreProblem} from '../dist/bar-model/explore.js';
-import {studioDocument,validStudio,addBar,partitionBar,transferSegment} from '../dist/bar-model/store.js';
+import {rat,add,mul,eq,num,money,parseExpression,linear,solve,relationRows,equivalentRelations,verifyAnswer} from '../archive/bar-model/domain.js';
+import {generateProblem,equationProblem,FAMILIES} from '../archive/bar-model/generator.js';
+import {contextQuality} from '../archive/bar-model/context.js';
+import {planScene,planTimeline,timelineAt} from '../archive/bar-model/scene.js';
+import {exploreProblem} from '../archive/bar-model/explore.js';
+import {studioDocument,validStudio,addBar,partitionBar,transferSegment} from '../archive/bar-model/store.js';
 import {DocumentStore} from '../dist/core.js';
-import {pointerToWorld} from '../dist/bar-model/coordinates.js';
-import {DEFAULT_COUNTS,generateBarWorksheet,validateBarConfig} from '../dist/bar-model/worksheet.js';
+import {pointerToWorld} from '../archive/bar-model/coordinates.js';
+import {DEFAULT_COUNTS,generateBarWorksheet,validateBarConfig} from '../archive/bar-model/worksheet.js';
 
 const problem=(family,tier,parameters)=>generateProblem({family,tier,parameters,seed:'regression',language:'bm'});
 const answer=(p,id,value)=>assert.ok(eq(p.values[id],value),`${p.family} ${id}: ${JSON.stringify(p.values[id])}`);
@@ -154,7 +154,7 @@ test('fractional algebra cancellation removes the same exact coefficient on each
 });
 
 test('individual worksheet edits, reordering and saved question banks retain shared answers',async()=>{
- const {editQuestion,moveQuestion,readQuestionBank}=await import('../dist/bar-model/worksheet-editor.js');
+ const {editQuestion,moveQuestion,readQuestionBank}=await import('../archive/bar-model/worksheet-editor.js');
  const model=generateBarWorksheet({tiers:[1],counts:DEFAULT_COUNTS,seed:'bank',title:'',language:'en',worked:true,partial:true},'partWhole');
  const edited=editQuestion(model,0,0,{first:28,second:17});assert.ok(eq(edited.pages[0].questions[0].problem.values.w,45));assert.deepEqual(edited.pages[0].questions[1],model.pages[0].questions[1]);
  const moved=moveQuestion(edited,0,0,1);assert.equal(moved.pages[0].questions[1].number,2);assert.ok(eq(moved.pages[0].questions[1].problem.values.w,45));

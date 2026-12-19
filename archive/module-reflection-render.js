@@ -1,6 +1,6 @@
 import { reflectionLine } from './module-lesson.js?v=15';
-import { graphToScreen } from './transform-model.js?v=29';
-import { angleMark } from './angle-renderer.js';
+import { graphToScreen } from '../dist/transform-model.js?v=29';
+import { angleMark } from '../dist/angle-renderer.js';
 
 // Return the two intersections with the printed (or expanded trial) grid.
 export function reflectionSegment(choice, bounds) {

@@ -32,7 +32,7 @@ The source is the shipped ES-module code in this directory; the existing workspa
 
 ## Mathematical model
 
-`math.js` reuses the workspace's exact JSON-safe rational arithmetic from `bar-model/domain.js`. It owns parsing, mean, median, frequency/mode, quartile partitions, selection-sort steps and midpoint diagnostics. No calculation derives from SVG coordinates.
+`math.js` reuses the workspace's exact JSON-safe rational arithmetic from `../rational.js`. It owns parsing, mean, median, frequency/mode, quartile partitions, selection-sort steps and midpoint diagnostics. No calculation derives from SVG coordinates.
 
 `model.js` owns an immutable original dataset, a separate current input dataset, stable observation IDs, sorted data, current concept state and bounded undo snapshots. Current input data and the latest add/multiply operation are included in undo snapshots. Each comparison dataset has its own workspace instance; the UI only routes controls to the selected instance. Reset reinitialises the current concept for the same question. Restore original returns to that question's starting presentation. Loading a question replaces the original dataset and clears the previous question's history. Current session data is serializable but is not yet automatically persisted or shared.
 

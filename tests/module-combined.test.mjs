@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {COMBINED_QUESTIONS,CombinedLesson,TranslationLesson,ReflectionLesson,RotationLesson,createModuleLesson,findModuleQuestion} from '../dist/module-lesson.js';
+import {COMBINED_QUESTIONS,CombinedLesson,TranslationLesson,ReflectionLesson,RotationLesson,createModuleLesson,findModuleQuestion} from '../archive/module-lesson.js';
 
 // Independent coordinates read from printed page 6 and checked against scheme A6.
 const expected=[
@@ -88,7 +88,7 @@ test('combined camera bounds include both images and stay stable between correct
 
 test('intermediate captions have a distinct colour without changing original/image rendering',async()=>{
   const {createTransformationRenderer}=await import('../dist/transform-render.js');
-  const {fitQuestion}=await import('../dist/module-lesson.js');
+  const {fitQuestion}=await import('../archive/module-lesson.js');
   const oldDocument=globalThis.document,oldDpr=globalThis.devicePixelRatio;
   globalThis.devicePixelRatio=1;
   try {

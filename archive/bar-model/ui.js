@@ -28,8 +28,8 @@ import {
   transferSegment,
 } from "./store.js";
 import { EXPLORATIONS, exploreProblem } from "./explore.js";
-import { screenToWorld, zoomAt } from "../core.js?v=14";
-import { installCanvasOwnership } from "../interaction.js?v=20";
+import { screenToWorld, zoomAt } from "../../dist/core.js?v=14";
+import { installCanvasOwnership } from "../../dist/interaction.js?v=20";
 import { mountBarCreate } from "./worksheet.js";
 import { exampleProblem } from "./examples.js";
 import { pointerToViewport } from "./coordinates.js";

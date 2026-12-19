@@ -1,4 +1,4 @@
-import { translatePoint, reflectPoint, flipPoint, lineFoot, rotatePoint, snapRotation, tidyPoint, GRID_UNIT, normaliseLine, moveMirror } from './transform-model.js?v=29';
+import { translatePoint, reflectPoint, flipPoint, lineFoot, rotatePoint, snapRotation, tidyPoint, GRID_UNIT, normaliseLine, moveMirror } from '../dist/transform-model.js?v=29';
 
 // A1, printed page 1 (PDF page 2), BIJAK Transformasi Bengkel v4.2.
 // Read each given point from the original diagram, not from the answer scheme.

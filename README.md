@@ -6,6 +6,12 @@ A local-first mathematics notebook with a white light theme and dark theme. The 
 
 Serve `dist/` with any HTTP server, e.g. `python3 -m http.server 5173 --directory dist`. Run `npm test` for deterministic document, geometry, erasing, recognition, coordinate and localization checks. No build step or third-party runtime dependencies are needed.
 
+## Explore
+
+The English and Bahasa Melayu library includes Lines and Angles, Interior Angles, [Transformations](docs/transformations.md) and [Statistics](dist/statistics/README.md). Select **Translation, reflection and rotation** to open the free graph.
+
+GitHub Pages serves only `dist/`. The retired Bar Model Studio and guided transformation lessons are preserved in `archive/` with their original notes. Their tests still run with `npm test`. Statistics and the archived studio share `dist/rational.js` for exact arithmetic.
+
 ## Implemented tools
 
 - Ball, pressure and pencil pens, four widths, five customizable colours, pressure fallback and pencil hold-to-snap preview.

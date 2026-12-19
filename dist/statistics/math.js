@@ -1,6 +1,6 @@
 // Reuse the workspace's exact, serializable rational arithmetic.
-export { rat, add, sub, mul, div, eq, num, fmt } from '../bar-model/domain.js?v=20';
-import { rat, add, div, num } from '../bar-model/domain.js?v=20';
+export { rat, add, sub, mul, div, eq, num, fmt } from '../rational.js';
+import { rat, add, div, num } from '../rational.js';
 export const quantity = value => rat(typeof value === 'object' ? value : String(value));
 export const total = data => data.reduce((s, x) => add(s, quantity(x)), rat(0));
 export const mean = data => div(total(data), data.length);

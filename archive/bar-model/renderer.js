@@ -1,4 +1,4 @@
-import { LabelLayout } from "../label-layout.js?v=18";
+import { LabelLayout } from "../../dist/label-layout.js?v=18";
 const NS = "http://www.w3.org/2000/svg";
 export const escape = (s) =>
   String(s).replace(

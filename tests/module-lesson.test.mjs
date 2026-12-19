@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRANSLATION_QUESTIONS, QUESTION_ONE, findModuleQuestion, TranslationLesson, fitQuestion } from '../dist/module-lesson.js';
+import { TRANSLATION_QUESTIONS, QUESTION_ONE, findModuleQuestion, TranslationLesson, fitQuestion } from '../archive/module-lesson.js';
 import { graphToScreen, translatePoint } from '../dist/transform-model.js';
 
 test('module Q1 uses the exact printed point and vector, matching scheme Q1', () => {

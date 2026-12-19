@@ -1,6 +1,6 @@
-import { LabelLayout, edgeCandidates, paintLabel } from './label-layout.js?v=13';
+import { LabelLayout, edgeCandidates, paintLabel } from '../dist/label-layout.js?v=13';
 const countLabels=new LabelLayout();
-import { graphToScreen } from './transform-model.js?v=29';
+import { graphToScreen } from '../dist/transform-model.js?v=29';
 
 // Screen y increases downwards: this hand travels 12 → 3 → 6 → 9.
 export function clockHandAt(elapsed, radius = 1) {

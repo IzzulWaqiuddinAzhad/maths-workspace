@@ -1,4 +1,4 @@
-import { screenToWorld } from "../core.js?v=14";
+import { screenToWorld } from "../../dist/core.js?v=14";
 
 // SVG uses xMidYMid meet: exclude letterboxing before applying the camera.
 export function pointerToViewport(pointer, rect, width = 800, height = 400) {

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REFLECTION_QUESTIONS, ReflectionLesson, createModuleLesson, reflectionEquation, reflectionLine, findModuleQuestion } from '../dist/module-lesson.js';
+import { REFLECTION_QUESTIONS, ReflectionLesson, createModuleLesson, reflectionEquation, reflectionLine, findModuleQuestion } from '../archive/module-lesson.js';
 import { reflectPoint, lineFoot, graphToScreen, screenToGraph, ReflectionScrub } from '../dist/transform-model.js';
-import { reflectionSegment, paintReflectionLesson } from '../dist/module-reflection-render.js';
+import { reflectionSegment, paintReflectionLesson } from '../archive/module-reflection-render.js';
 
 function setCorrectLine(lesson) {
   const mirror = lesson.question.mirror;

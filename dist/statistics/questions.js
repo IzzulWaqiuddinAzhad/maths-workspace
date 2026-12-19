@@ -1,4 +1,4 @@
-import {mean,modes,frequencyMap,parseData,num,quartiles} from './math.js?v=14';
+import {mean,modes,frequencyMap,parseData,num,quartiles} from './math.js?v=15';
 const moduleName='BIJAK SPM PPDMT 2026 · Sukatan Serakan · v2.1';
 // Transcribed from the user's module. Page numbers refer to printed module pages.
 const preset=(q,page,data,en,bm)=>({id:'bijak-'+q,title:{en,bm},source:'module',sourceRef:`${moduleName} · Q${q} · p${page}`,data,tags:['ungrouped','bijak-spm'],difficulty:'spm',startRepresentation:'raw-data',generatorProfile:profile(data)});

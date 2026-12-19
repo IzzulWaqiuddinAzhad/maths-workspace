@@ -1,4 +1,4 @@
-import { DocumentStore, newDocument } from "../core.js?v=14";
+import { DocumentStore, newDocument } from "../../dist/core.js?v=14";
 import { rat, div, display, num, sub, validateProblem, eq } from "./domain.js";
 import { planTimeline } from "./scene.js";
 import { generateProblem } from "./generator.js";

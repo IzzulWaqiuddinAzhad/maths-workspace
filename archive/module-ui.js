@@ -1,14 +1,14 @@
 import { createSequenceOverview } from './module-sequence-view.js?v=1';
 import { coordinateGuideFrame, paintCoordinateGuide, COORDINATE_GUIDE_DURATION } from './module-coordinate-guide.js?v=1';
-import { bindRepeatingButton } from './direction-pad.js?v=1';
+import { bindRepeatingButton } from '../dist/direction-pad.js?v=1';
 import { MODULE_QUESTIONS, QUESTION_ONE, findModuleQuestion, createModuleLesson, reflectionEquation, fitQuestion, EnlargementSnap, squareCountAt } from './module-lesson.js?v=15';
 import { paintEnlargementLesson } from './module-enlargement-render.js?v=4';
 import { paintRotationLesson } from './module-rotation-render.js?v=6';
 import { paintReflectionLesson } from './module-reflection-render.js?v=7';
-import { createTransformationRenderer } from './transform-render.js?v=36';
-import { graphToScreen, screenToGraph, GRID_UNIT, newAnnotation, eraseAnnotations, ReflectionScrub, RotationSnap } from './transform-model.js?v=29';
-import { DocumentStore, zoomAt } from './core.js?v=14';
-import { installCanvasOwnership } from './interaction.js?v=13';
+import { createTransformationRenderer } from '../dist/transform-render.js?v=36';
+import { graphToScreen, screenToGraph, GRID_UNIT, newAnnotation, eraseAnnotations, ReflectionScrub, RotationSnap } from '../dist/transform-model.js?v=29';
+import { DocumentStore, zoomAt } from '../dist/core.js?v=14';
+import { installCanvasOwnership } from '../dist/interaction.js?v=13';
 
 const $ = id => document.getElementById(id);
 const requested = new URLSearchParams(location.search).get('question');

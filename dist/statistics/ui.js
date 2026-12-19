@@ -1,8 +1,8 @@
-import {StatisticsWorkspace,meanState,meanValues,ownerTotal} from './model.js?v=14';
-import {MODULE_PRESETS,generateSimilar,profile,simpleQuestion} from './questions.js?v=14';
-import {REPRESENTATIONS} from './representations.js?v=14';
-import {num,mean,eq,parseData,decimal,quantity,frequencyMap} from './math.js?v=14';
-import {createScene,meanScene,rawScene,modeScene,blockMetrics,fractionText,esc} from './scene.js?v=14';
+import {StatisticsWorkspace,meanState,meanValues,ownerTotal} from './model.js?v=15';
+import {MODULE_PRESETS,generateSimilar,profile,simpleQuestion} from './questions.js?v=15';
+import {REPRESENTATIONS} from './representations.js?v=15';
+import {num,mean,eq,parseData,decimal,quantity,frequencyMap} from './math.js?v=15';
+import {createScene,meanScene,rawScene,modeScene,blockMetrics,fractionText,esc} from './scene.js?v=15';
 export function mountStatistics(host,{language=()=> 'en',back}){
  const tr=(a,b)=>language()==='bm'?b:a,$=id=>host.querySelector('#'+id),label=entry=>entry[language()]||entry.en;
  const button=(id,en,bm,extra='')=>`<button type="button" id="${id}" ${extra}>${tr(en,bm)}</button>`;

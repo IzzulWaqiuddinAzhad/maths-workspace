@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ENLARGEMENT_QUESTIONS, EnlargementLesson, EnlargementSnap, enlargePoint, createModuleLesson, findModuleQuestion, fitQuestion, squareCountAt } from '../dist/module-lesson.js';
+import { ENLARGEMENT_QUESTIONS, EnlargementLesson, EnlargementSnap, enlargePoint, createModuleLesson, findModuleQuestion, fitQuestion, squareCountAt } from '../archive/module-lesson.js';
 import { graphToScreen } from '../dist/transform-model.js';
-import { paintEnlargementLesson, enlargementGuideSegment } from '../dist/module-enlargement-render.js';
+import { paintEnlargementLesson, enlargementGuideSegment } from '../archive/module-enlargement-render.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} differs from ${b}`);
 
 test('enlargement Q17 follows printed page 5 and independently checked scheme answer',()=>{

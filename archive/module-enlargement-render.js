@@ -1,5 +1,5 @@
-import { graphToScreen } from './transform-model.js?v=29';
-import { LabelLayout, edgeCandidates, polarCandidates, paintLabel } from './label-layout.js?v=13';
+import { graphToScreen } from '../dist/transform-model.js?v=29';
+import { LabelLayout, edgeCandidates, polarCandidates, paintLabel } from '../dist/label-layout.js?v=13';
 const labels = new LabelLayout();
 
 // Clip the infinite centre-to-object line to the current screen, not the scale factor.

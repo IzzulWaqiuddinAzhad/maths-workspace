@@ -1,4 +1,4 @@
-import { graphToScreen } from './transform-model.js?v=29';
+import { graphToScreen } from '../dist/transform-model.js?v=29';
 
 export const COORDINATE_GUIDE_DURATION = 3400;
 const clamp = x => Math.max(0, Math.min(1, x));

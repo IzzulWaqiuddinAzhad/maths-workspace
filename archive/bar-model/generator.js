@@ -11,7 +11,7 @@ import {
   linear,
   validateProblem,
 } from "./domain.js";
-import { seededRandom } from "../worksheet-model.js?v=18";
+import { seededRandom } from "../../dist/worksheet-model.js?v=18";
 import { NAMES, contextQuality } from "./context.js";
 export const FAMILIES = [
   ["partWhole", "Part–part–whole", "Bahagian–bahagian–keseluruhan"],

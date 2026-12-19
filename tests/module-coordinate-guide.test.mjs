@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {coordinateGuideFrame,paintCoordinateGuide,COORDINATE_GUIDE_DURATION} from '../dist/module-coordinate-guide.js';
+import {coordinateGuideFrame,paintCoordinateGuide,COORDINATE_GUIDE_DURATION} from '../archive/module-coordinate-guide.js';
 import {graphToScreen} from '../dist/transform-model.js';
 
 test('reading projects each point to its own perpendicular axis, including signed and zero coordinates',()=>{

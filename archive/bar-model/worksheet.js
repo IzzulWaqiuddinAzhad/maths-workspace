@@ -7,8 +7,8 @@ import {
 import { display } from "./domain.js";
 import { planScene, planTimeline } from "./scene.js";
 import { drawVectorScene, escape } from "./renderer.js";
-import { createPrintDocument } from "../worksheet-pdf.js?v=20";
-import { mountWorksheet } from "../worksheet-ui.js?v=20";
+import { createPrintDocument } from "../../dist/worksheet-pdf.js?v=20";
+import { mountWorksheet } from "../../dist/worksheet-ui.js?v=21";
 import { mountQuestionEditor } from "./worksheet-editor.js";
 export const DEFAULT_COUNTS = { 1: 2, 2: 2, 3: 2, 4: 2, 5: 2 };
 export const questionLimit = (tier, space = "standard") =>
@@ -251,6 +251,7 @@ export function mountBarCreate(host, { language, family, back }) {
     language,
     back,
     adapter: {
+      filename: "bar-model",
       title: escape(title),
       TIERS: TIER_LABELS,
       DEFAULT_COUNTS,
